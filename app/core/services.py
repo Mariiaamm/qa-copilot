@@ -1,4 +1,8 @@
 from app.core.models import Requirement, TestCase
+from app.core.logger import get_logger
+from app.core.exceptions import EmptyRequirementError
+
+logger = get_logger(__name__)
 
 class TestCaseService:
     """
@@ -8,36 +12,19 @@ class TestCaseService:
     
     def generate_from_requirement(self, req: Requirement) -> list[TestCase]:
         #mock logic
+        logger.info(f"Generating test cases for: {req.title}")
         if not req.title:
-            raise ValueError("Requirement title is empty")
+            logger.error("Empty requirement title received")
+            raise EmptyRequirementError("Requirement title is empty")
         
-        base_tests = [
+        result = [
             TestCase(
-                title=f"Test {req.title}",
-                steps=[
-                    "Open App",
-                    "Access Feature",
-                    "Execute Action"
-                ],
-                expected_result="System behaves as expected"
-            ),
-            TestCase(
-                title="Invalid Password",
-                steps=[
-                    "Open login page",
-                    "Enter wrong password",
-                    "Click Login"
-                ],
-                expected_result="Error message displayed"
-            ),
-            TestCase(
-                title="Empty Credentials",
-                steps=[
-                    "Open login page",
-                    "Leave fields empty",
-                    "Click Login"
-                ],
-                expected_result="Validation message displayed"
+                title=f"Valid flow for {req.title}",
+                steps=["Open App", "Execute Action"],
+                expected_result="System works"
             )
         ]
-        return base_tests
+
+        logger.info(f"Generated {len(result)} test cases")
+
+        return result
