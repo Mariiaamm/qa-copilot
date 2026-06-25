@@ -1,6 +1,7 @@
 from app.core.models import Requirement, TestCase
 from app.core.logger import get_logger
 from app.core.exceptions import EmptyRequirementError
+from app.ai.factory import get_ai_client
 
 logger = get_logger(__name__)
 
@@ -9,6 +10,11 @@ class TestCaseService:
     Core service for generating test cases
     (AI will be added later)
     """
+    def __init__(self):
+        self.ai_client = get_ai_client()
+
+    def genetate_ai_test_cases(self, requirement:str) -> str:
+        return self.ai_client.generate_test_cases(requirement)
     
     def generate_from_requirement(self, req: Requirement) -> list[TestCase]:
         #mock logic
