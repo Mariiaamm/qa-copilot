@@ -1,6 +1,7 @@
 import json
 from abc import ABC, abstractmethod
 from app.core.logger import get_logger
+from app.ai.openai_client import OpenAI
 
 
 logger = get_logger(__name__)
@@ -40,6 +41,15 @@ class MockAIClient(AIClient):
     
 
 class OpenAIClient(AIClient):
+    def __init__(self, api_key: str):
+        self.client = OpenAI(api_key = api_key)
+
     def generate(self, prompt:str) -> str:
-        pass
+        logger.info("Calling OpenAI API")
+
+        response = self.client.responses.create(
+            model="gpt-4.1-mini",
+            input=prompt
+        )
         
+        return response.output_text

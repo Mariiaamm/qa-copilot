@@ -19,15 +19,16 @@ class TestCaseService:
         logger.debug("=== START generate_ai_test_cases ===")
         logger.debug(f"Input requirement: {requirement}")
         
-        prompt = PromptBuilder.build_test_case_prompt(
-        requirement
-        )
+        prompt = PromptBuilder.build_test_case_prompt(requirement)
+
         logger.debug(f"Generated prompt:\n{prompt}")
 
-        response = self.ai_client.generate(
-            prompt
-        )
-        logger.debug(f"Raw AI response:\n{response}")
+        try:
+            response = self.ai_client.generate(prompt)
+            logger.debug(f"Raw AI response:\n{response}")
+        except Exception as e:
+            logger.error(f"AI call failed: {e}")
+            raise
 
         parsed = parse_ai_response(response)
         logger.debug(f"Parsed objects: {parsed}")
