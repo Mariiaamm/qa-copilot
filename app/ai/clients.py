@@ -1,4 +1,6 @@
+import json
 from abc import ABC, abstractmethod
+
 
 class AIClient(ABC):
     @abstractmethod
@@ -11,19 +13,21 @@ class AIClient(ABC):
 class MockAIClient(AIClient):
 
     def generate_test_cases(self, requirement: str) -> str:
-        return f"""
-    Requirement:
-    {requirement}
 
-    Generated Test Cases:
+        result = [
+        {
+            "title": "Valid Login",
+            "expected_result": "User logs in successfully"
+        },
+        {
+            "title": "Invalid Password",
+            "expected_result": "Error message displayed"
+        },
+        {
+            "title": "Empty Credentials",
+            "expected_result": "Validation message displayed"
+        }
+    ]
 
-    1. Valid Login
-    Expected: User logs in successfully
-
-    2. Invalid Password
-    Expected: Error message displayed
-
-    3. Empty Credentials
-    Expected: Validation message displayed
-    """
+        return json.dumps(result)
         
