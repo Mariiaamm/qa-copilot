@@ -3,6 +3,7 @@ from app.core.logger import get_logger
 from app.core.exceptions import EmptyRequirementError
 from app.ai.factory import get_ai_client
 from app.ai.parser import parse_ai_response
+from app.ai.prompts import PromptBuilder
 
 logger = get_logger(__name__)
 
@@ -16,7 +17,13 @@ class TestCaseService:
 
     def genetate_ai_test_cases(self, requirement:str) -> str:
         
-        response = self.ai_client.generate_test_cases(requirement)
+        prompt = PromptBuilder.build_test_case_prompt(
+        requirement
+        )
+
+        response = self.ai_client.generate_test_cases(
+            prompt
+        )
 
         return parse_ai_response(response)
     

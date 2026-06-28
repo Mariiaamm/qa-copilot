@@ -1,5 +1,6 @@
 import json
 from abc import ABC, abstractmethod
+from app.core.logger import logging
 
 
 class AIClient(ABC):
@@ -8,6 +9,7 @@ class AIClient(ABC):
         self, 
         requirement: str
     ) -> str:
+        logging.info("Sending prompt to AI")
         pass
 
 class MockAIClient(AIClient):
