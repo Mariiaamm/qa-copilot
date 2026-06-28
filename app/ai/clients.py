@@ -1,20 +1,24 @@
 import json
 from abc import ABC, abstractmethod
-from app.core.logger import logging
+from app.core.logger import get_logger
 
+
+logger = get_logger(__name__)
 
 class AIClient(ABC):
     @abstractmethod
-    def generate_test_cases(
+    def generate(
         self, 
-        requirement: str
+        prompt: str
     ) -> str:
-        logging.info("Sending prompt to AI")
         pass
 
 class MockAIClient(AIClient):
 
-    def generate_test_cases(self, requirement: str) -> str:
+    def generate(self, prompt: str) -> str:
+
+        logger.debug("=== AI CLIENT CALLED ===")
+        logger.debug(f"Prompt received:\n{prompt}")
 
         result = [
         {
@@ -30,6 +34,7 @@ class MockAIClient(AIClient):
             "expected_result": "Validation message displayed"
         }
     ]
-
-        return json.dumps(result)
+        response = json.dumps(result)
+        logger.debug(f"Response generated: {response}")
+        return response
         

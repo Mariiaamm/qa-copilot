@@ -16,16 +16,24 @@ class TestCaseService:
         self.ai_client = get_ai_client()
 
     def genetate_ai_test_cases(self, requirement:str) -> str:
+        logger.debug("=== START generate_ai_test_cases ===")
+        logger.debug(f"Input requirement: {requirement}")
         
         prompt = PromptBuilder.build_test_case_prompt(
         requirement
         )
+        logger.debug(f"Generated prompt:\n{prompt}")
 
-        response = self.ai_client.generate_test_cases(
+        response = self.ai_client.generate(
             prompt
         )
+        logger.debug(f"Raw AI response:\n{response}")
 
-        return parse_ai_response(response)
+        parsed = parse_ai_response(response)
+        logger.debug(f"Parsed objects: {parsed}")
+
+        logger.debug("=== END generate_ai_test_cases ===")
+        return parsed
     
     def generate_from_requirement(self, req: Requirement) -> list[TestCase]:
         #mock logic
