@@ -37,4 +37,9 @@ class MockAIClient(AIClient):
         response = json.dumps(result)
         logger.debug(f"Response generated: {response}")
         return response
+    
+
+class OpenAIClient(AIClient):
+    def generate(self, prompt:str) -> str:
+        pass
         
