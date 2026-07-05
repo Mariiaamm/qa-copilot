@@ -40,7 +40,7 @@ def test_generate_test_cases(service):
     assert len(result) > 0
 
 def test_ai_generation(service):
-    result = service.genetate_ai_test_cases("Login feature")
+    result = service.generate_ai_test_cases("Login feature")
 
     titles = [tc.title for tc in result]
    

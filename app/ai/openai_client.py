@@ -1,5 +1,6 @@
 from openai import OpenAI
 from dotenv import load_dotenv
+from app.core.exceptions import AIClientError
 import os
 
 load_dotenv()
@@ -9,13 +10,17 @@ client = OpenAI(
 )
 
 def generate_test_cases(requirement: str) -> str:
-    response = client.responses.create(
-        model="gpt-4.1-mini",
-        input=f"""
-        Generate software test cases for:
+    try:
+        response = client.responses.create(
+            model="gpt-4.1-mini",
+            input=f"""
+            Generate software test cases for:
 
-        {requirement}
-        """
-    )
+            {requirement}
+            """
+        )
 
-    return response.output_text
+        return response.output_text
+    
+    except Exception as e:
+        raise AIClientError(f"OpenAI request failed: {e}")

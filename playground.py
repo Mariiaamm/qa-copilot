@@ -4,7 +4,7 @@ from app.ai.parser import parse_ai_response
 
 service = TCService()
 
-result = service.genetate_ai_test_cases("Login feature")
+result = service.generate_ai_test_cases("Login feature")
 
 for tc in result:
     print(tc.title)

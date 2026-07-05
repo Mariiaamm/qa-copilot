@@ -15,8 +15,8 @@ class TCService:
     def __init__(self):
         self.ai_client = get_ai_client()
 
-    def genetate_ai_test_cases(self, requirement:str) -> str:
-        logger.debug("=== START generate_ai_test_cases ===")
+    def generate_ai_test_cases(self, requirement:str) -> str:
+        logger.info("=== START generate_ai_test_cases ===")
         logger.debug(f"Input requirement: {requirement}")
         
         prompt = PromptBuilder.build_test_case_prompt(requirement)
