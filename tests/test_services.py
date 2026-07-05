@@ -41,7 +41,9 @@ def test_generate_test_cases(service):
 
 def test_ai_generation(service):
     result = service.genetate_ai_test_cases("Login feature")
-    assert result
-    assert "Valid Login" in result
+
+    titles = [tc.title for tc in result]
+   
+    assert "Valid Login" in titles
 
 

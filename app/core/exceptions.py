@@ -3,3 +3,6 @@ class RequirementError(Exception):
 
 class EmptyRequirementError(RequirementError):
     """Raised when requirement is empty"""
+
+class AIResponseValidationError(Exception):
+    pass

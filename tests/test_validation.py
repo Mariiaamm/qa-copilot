@@ -31,7 +31,7 @@ def test_wrong_type_responce():
     response = """[
         {
             "title": 123,
-            "expected_result": true
+            "expected_result": True
         }
     ]"""
 
