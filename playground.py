@@ -4,7 +4,12 @@ from app.ai.parser import parse_ai_response
 
 service = TCService()
 
-result = service.generate_ai_test_cases("Login feature")
+def print_test_cases(test_cases):
+    print("\n=== GENERATED TEST CASES ===\n")
 
-for tc in result:
-    print(tc.title)
+    for i, tc in enumerate(test_cases, 1):
+        print(f"{i}. {tc.title}")
+        print(f"   Expected: {tc.expected_result}\n")
+        
+result = service.generate_ai_test_cases("Login feature")
+print_test_cases(result)

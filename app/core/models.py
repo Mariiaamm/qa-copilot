@@ -7,7 +7,6 @@ class Requirement():
     description: str
     priority: Optional[str] = "medium"
 
-
 @dataclass
 class TestCase():
     title: str
