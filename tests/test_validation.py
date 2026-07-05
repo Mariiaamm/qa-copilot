@@ -1,7 +1,8 @@
 import pytest
 from app.ai.parser import parse_ai_response
+from app.core.exceptions import ParsingError
 
-def test_parse_valid_response():
+def test_valid_response():
     response = """
         [
             {
@@ -15,6 +16,24 @@ def test_parse_valid_response():
     assert len(result) == 1
     assert result[0].title == "Valid Login"
 
+def test_invalid_json_content():
+    response = "This Is Not JSON file"
+
+    with pytest.raises(ParsingError):
+        parse_ai_response(response)
+
+
+def test_invalid_schema():
+    response = """[
+            {
+                "title": 123,
+                "expected_result": True
+            }
+        ]"""
+
+    with pytest.raises(ParsingError):
+        parse_ai_response(response)
+
 def test_missing_expected_result():
     response = """
     [
@@ -27,14 +46,4 @@ def test_missing_expected_result():
     with pytest.raises(Exception):
         parse_ai_response(response)
 
-def test_wrong_type_responce():
-    response = """[
-        {
-            "title": 123,
-            "expected_result": True
-        }
-    ]"""
-
-    with pytest.raises(Exception):
-        parse_ai_response(response)
     

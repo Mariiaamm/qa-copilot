@@ -1,7 +1,7 @@
 import pytest
 from app.ai.parser import parse_ai_response
 
-def test_parser():
+def test_parser_valid_json():
     response = """
       [
         {
@@ -17,6 +17,6 @@ def test_parser():
     assert result[0].title == "Valid Login"
     assert result[0].expected_result == "Success"
 
-def test_invalid_json():
+def test_parser_invalid_json():
         with pytest.raises(Exception):
               parse_ai_response("broken json")
