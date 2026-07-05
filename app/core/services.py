@@ -7,7 +7,7 @@ from app.ai.prompts import PromptBuilder
 
 logger = get_logger(__name__)
 
-class TestCaseService:
+class TCService:
     """
     Core service for generating test cases
     (AI will be added later)

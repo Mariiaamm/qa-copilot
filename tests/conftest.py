@@ -1,7 +1,7 @@
 import pytest
 
-from app.core.services import TestCaseService
+from app.core.services import TCService
 
 @pytest.fixture
 def service():
-    return TestCaseService()
+    return TCService()

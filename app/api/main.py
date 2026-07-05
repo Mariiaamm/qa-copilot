@@ -1,10 +1,10 @@
 from fastapi import FastAPI
-from app.core.services import TestCaseService
+from app.core.services import TCService
 from app.core.models import Requirement
 from app.core.exceptions import EmptyRequirementError
 
 app = FastAPI()
-service = TestCaseService()
+service = TCService()
 
 
 @app.get("/")
