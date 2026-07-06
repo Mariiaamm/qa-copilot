@@ -1,13 +1,13 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import APIRouter, HTTPException
 from app.core.services import TCService
 from app.core.models import Requirement
-from app.core.exceptions import EmptyRequirementError
 from app.validation.schemas import AITestCase
+from app.core.exceptions import EmptyRequirementError
 
-app = FastAPI()
+router = APIRouter()
 service = TCService()
 
-@app.post("/generate-test-cases", response_model=list[AITestCase])
+@router.post("/generate-test-cases", response_model=list[AITestCase])
 def generate(req: Requirement):
     try:
         return service.generate_from_requirement(req)
@@ -16,4 +16,3 @@ def generate(req: Requirement):
             status_code=400,
             detail=str(e)
         )
-
