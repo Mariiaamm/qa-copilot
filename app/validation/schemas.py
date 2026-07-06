@@ -8,3 +8,7 @@ class AITestCase(BaseModel):
     
     title: str
     expected_result: str
+
+class Requirement(BaseModel):
+    title: str
+    description: str
